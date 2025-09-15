@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  selenium-app:
+    build: .
+    container_name: selenium-HistorialFin
+    environment:
+      - JAVA_OPTS=-Xmx512m
+      - SE_ALLOW_HOSTS=*
+    # El contenedor necesita acceso al host para conectarse a ChromeDriver
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      # Montar directorio de logs si es necesario
+      - ./logs:/app/logs
+    # Dependemos de que ChromeDriver esté ejecutándose en el host
+    # No hay ports mapeados porque nos conectamos al host directamente
+
+    # Si necesitas acceso a archivos del host
+    # volumes:
+    #   - ./downloads:/app/downloads
+
+# Configuración de red personalizada (opcional)
+networks:
+  selenium-network:
+    driver: bridge
